@@ -1,0 +1,18 @@
+name: Flix
+options:
+  bundleIdPrefix: com.example
+targets:
+  Flix:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [Flix]
+    info:
+      path: Flix/Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.flix
