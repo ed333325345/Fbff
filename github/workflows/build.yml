@@ -1,0 +1,23 @@
+name: Build IPA
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build unsigned
+        run: |
+          xcodebuild -project Flix.xcodeproj -scheme Flix -configuration Release \
+            -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          mkdir Payload
+          cp -r build/Build/Products/Release-iphoneos/Flix.app Payload/
+          zip -r Flix.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Flix-ipa
+          path: Flix.ipa
